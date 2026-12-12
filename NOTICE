@@ -1,0 +1,27 @@
+Three-Pillar Agentic Engineering Architecture
+
+This product is derived from the Six-Pillar Agentic Engineering Architecture.
+Copyright (c) 2026 akatzmann (https://github.com/akatzmann)
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+========================================================================
+Third-Party Acknowledgments & Derivative Works
+========================================================================
+
+1. Ponytail Decision Ladder
+   The 7-step engineering decision ladder and its multi-stage lifecycle
+   gating architecture were formulated by akatzmann (https://github.com/akatzmann).
+   Based on the original Ponytail minimalism principles and ladder concept
+   by Dietrich Gebert (https://github.com/dietrichgebert/ponytail), licensed under MIT:
+   Copyright (c) Dietrich Gebert
+
+2. OpenWiki
+   Inspired by OpenWiki (https://github.com/langchain-ai/openwiki),
+   licensed under the MIT License:
+   Copyright (c) 2026
+   Extended by akatzmann for multi-archetype project encyclopedias,
+   OKF v0.2 provenance alignment, and standalone wiki_scout.py retrieval.
+
+3. OpenSpec
+   OpenSpec methodology and CLI (https://github.com/Fission-AI/OpenSpec),
+   licensed under the MIT License.
