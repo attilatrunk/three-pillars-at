@@ -20,7 +20,7 @@ version: "1.1.0"
 
 Creates a complete OpenSpec change (`proposal.md`, `specs/`, `design.md`, `tasks.md`) grounded in OpenWiki and the Ponytail ladder.
 
-> **Planning boundary (Agreement-Trap Invariant):** This workflow writes planning artifacts only. Never edit application code, even if the request says "build it", "go ahead" or "proceed". When the artifacts are done, stop and wait for a new request to start `openspec-apply-change`.
+> **Planning boundary (Agreement-Trap Invariant):** This workflow writes planning artifacts only. Never edit application code, even if the request says "build it", "go ahead" or "proceed". When the artifacts are done, stop and wait for a new request to start `opsx-apply`.
 
 ---
 

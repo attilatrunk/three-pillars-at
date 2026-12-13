@@ -19,7 +19,7 @@ A lean agent-workflow template, derived from [Six Pillars](https://github.com/at
 [ -f openspec/config.yaml ] || openspec init --tools none --no-animation
 ```
 
-Then drive each change through `openspec-explore` -> `opsx-propose` -> `openspec-apply-change` -> `openspec-archive-change`. Explore and propose never write application code.
+Then drive each change through `openspec-explore` -> `opsx-propose` -> `opsx-apply` -> `openspec-archive-change`. Explore and propose never write application code.
 
 ## Layout
 
