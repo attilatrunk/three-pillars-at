@@ -37,8 +37,8 @@ Before proposing an architecture, decomposing tasks, adding dependencies, or wri
 
 | Pillar | Role | Scope & Ownership |
 | :--- | :--- | :--- |
-| **A) OpenSpec (`openspec-*` skills)** | Lifecycle & Spec Control | Owns `openspec/`. Lifecycle: `openspec-explore` -> `opsx-propose` -> `opsx-apply` -> `openspec-archive-change`. Task state lives in `openspec/changes/<name>/tasks.md` checkboxes. |
-| **B) Ponytail** | Anti-Bloat Decision Ladder | Cross-cutting. Applied during design (`openspec-explore`, `opsx-propose`) and implementation (`opsx-apply`). |
+| **A) OpenSpec (`openspec-*` skills)** | Lifecycle & Spec Control | Owns `openspec/`. Lifecycle: `openspec-explore` -> `opsx-propose` -> `opsx-apply` -> `opsx-verify` -> `openspec-archive-change`. Task state lives in `openspec/changes/<name>/tasks.md` checkboxes. |
+| **B) Ponytail** | Anti-Bloat Decision Ladder | Cross-cutting. Applied during design (`openspec-explore`, `opsx-propose`) and implementation and review (`opsx-apply`, `opsx-verify`). |
 | **C) OpenWiki (`openwiki`)** | Project Encyclopedia & Institutional Memory | Owns `openwiki/` (guided by `openwiki/INSTRUCTIONS.md`). The general encyclopedia for the entire project: domain knowledge, concepts, research, architecture, ADRs, implementation caveats, and runbooks. |
 
 ---
