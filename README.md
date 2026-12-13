@@ -4,13 +4,13 @@ A lean agent-workflow template, derived from [Six Pillars](https://github.com/at
 
 | Pillar | Role | Where |
 | :--- | :--- | :--- |
-| **OpenSpec** | Spec lifecycle: explore -> propose -> apply -> archive. Task state in `tasks.md` checkboxes. | `openspec/`, global `openspec-*` skills |
+| **OpenSpec** | Spec lifecycle: explore -> propose -> apply -> verify -> archive. Task state in `tasks.md` checkboxes. | `openspec/`, [`.claude/skills/opsx-*`](.claude/skills/) |
 | **Ponytail** | 7-step anti-bloat decision ladder | [`AGENTS.md`](AGENTS.md), global `ponytail` skill |
 | **OpenWiki** | Project encyclopedia and institutional memory | `openwiki/`, [`.claude/skills/openwiki/`](.claude/skills/openwiki/SKILL.md) |
 
 ## Prerequisites
 
-`git`, `openspec` CLI, `openwiki` CLI, Python 3 (for `wiki_scout.py`). The `openspec-*` and `ponytail` skills are expected in `~/.claude/skills/`.
+`git`, `openspec` CLI, `openwiki` CLI, Python 3 (for `wiki_scout.py`). The `opsx-*` and `openwiki` skills ship in `.claude/skills/`. The `ponytail` skill is not vendored: install it globally (`npx skills add dietrichgebert/ponytail --global`). `opsx-archive` can use the stock `openspec-sync-specs` skill if installed, and falls back to a manual merge otherwise.
 
 ## Quick start
 
