@@ -84,4 +84,4 @@ Validates an implemented change across four dimensions: **Completeness**, **Corr
 - **SUGGESTION** (nice to fix): ...
 ```
 
-If CRITICAL issues exist, offer to un-tick the affected tasks in `tasks.md` and return to `opsx-apply`. Otherwise, recommend `openspec-archive-change` and remind the user that it should hand the OpenWiki sync items to the `openwiki` skill (Mode B). Then stop.
+If CRITICAL issues exist, offer to un-tick the affected tasks in `tasks.md` and return to `opsx-apply`. Otherwise, recommend `opsx-archive` and remind the user that it should hand the OpenWiki sync items to the `openwiki` skill (Mode B). Then stop.
