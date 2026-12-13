@@ -1,5 +1,11 @@
 schema: spec-driven
 
+context: |
+  Follow AGENTS.md. When exploring or proposing:
+  - Read openwiki/ first (quickstart.md, relevant ADRs and caveats) via the openwiki skill.
+  - Judge every idea against Ponytail rungs 1-5 (YAGNI, existing code, stdlib, native platform, installed dependencies) before recommending new code.
+  - When exploration ends, summarize the problem, the minimal approach, and which openwiki pages will need updating.
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.
