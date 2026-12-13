@@ -194,7 +194,7 @@ Use whenever syncing new project knowledge, updating system architecture, or res
 
 ## 5. When & How Other Workflow Skills Interact with OpenWiki
 
-### During `openspec-explore` & `openspec-propose` (Read Mode A)
+### During `openspec-explore` & `opsx-propose` (Read Mode A)
 1. Orient with `python3 .claude/skills/openwiki/scripts/wiki_scout.py search "<topic>"`, `openwiki/quickstart.md`, and `openwiki/index.md`, then read relevant domain, concept, research, architecture, `adr/`, and `caveats/` pages in full **before** scanning raw files from scratch.
 2. Check whether any existing domain knowledge, ADR, or documented caveat informs or constrains the proposed change.
 3. Reference applicable OpenWiki pages directly inside `openspec/changes/<name>/design.md` so later steps (apply, archive) see them.

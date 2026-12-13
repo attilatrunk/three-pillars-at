@@ -37,8 +37,8 @@ Before proposing an architecture, decomposing tasks, adding dependencies, or wri
 
 | Pillar | Role | Scope & Ownership |
 | :--- | :--- | :--- |
-| **A) OpenSpec (`openspec-*` skills)** | Lifecycle & Spec Control | Owns `openspec/`. Lifecycle: `openspec-explore` -> `openspec-propose` -> `openspec-apply-change` -> `openspec-archive-change`. Task state lives in `openspec/changes/<name>/tasks.md` checkboxes. |
-| **B) Ponytail** | Anti-Bloat Decision Ladder | Cross-cutting. Applied during design (`openspec-explore`, `openspec-propose`) and implementation (`openspec-apply-change`). |
+| **A) OpenSpec (`openspec-*` skills)** | Lifecycle & Spec Control | Owns `openspec/`. Lifecycle: `openspec-explore` -> `opsx-propose` -> `openspec-apply-change` -> `openspec-archive-change`. Task state lives in `openspec/changes/<name>/tasks.md` checkboxes. |
+| **B) Ponytail** | Anti-Bloat Decision Ladder | Cross-cutting. Applied during design (`openspec-explore`, `opsx-propose`) and implementation (`openspec-apply-change`). |
 | **C) OpenWiki (`openwiki`)** | Project Encyclopedia & Institutional Memory | Owns `openwiki/` (guided by `openwiki/INSTRUCTIONS.md`). The general encyclopedia for the entire project: domain knowledge, concepts, research, architecture, ADRs, implementation caveats, and runbooks. |
 
 ---
@@ -46,13 +46,13 @@ Before proposing an architecture, decomposing tasks, adding dependencies, or wri
 ## 3. Invariant Rules
 
 1. **OpenWiki First & Last (Mandatory):**
-   - **Read:** Consult `openwiki/` during `openspec-explore`, `openspec-propose`, and whenever domain or project context is needed. For unfamiliar or multi-concept topics, orient first with `python3 .claude/skills/openwiki/scripts/wiki_scout.py` (`search`, `overview --section`, `neighbors`) before falling back to `rg` (reserve `rg` inside `openwiki/` for regex, punctuation, or exact-literal patterns; use it freely outside `openwiki/`). **Always** read complete matched `.md` pages before answering rather than synthesizing from search snippets.
+   - **Read:** Consult `openwiki/` during `openspec-explore`, `opsx-propose`, and whenever domain or project context is needed. For unfamiliar or multi-concept topics, orient first with `python3 .claude/skills/openwiki/scripts/wiki_scout.py` (`search`, `overview --section`, `neighbors`) before falling back to `rg` (reserve `rg` inside `openwiki/` for regex, punctuation, or exact-literal patterns; use it freely outside `openwiki/`). **Always** read complete matched `.md` pages before answering rather than synthesizing from search snippets.
    - **Write:** Update `openwiki/` (via the `openwiki` skill / CLI, respecting `openwiki/INSTRUCTIONS.md`) whenever durable project knowledge is added or modified, and during `openspec-archive-change`. Never restrict OpenWiki to code-only documentation.
 2. **Task State in `tasks.md`:** Track task progress with the checkboxes in `openspec/changes/<name>/tasks.md`. Keep tasks atomic: one sentence, one reviewable diff.
 3. **Strict Explore/Propose Boundary (The Agreement-Trap Invariant):**
    - `openspec-explore` is strictly read-only for thinking, mapping, and evaluating — never write application code.
-   - `openspec-propose` creates specification artifacts under `openspec/changes/`, but is read-only with respect to the application codebase.
-   - Even if the user says *"Agreed"*, *"Sounds good"*, *"Proceed"*, *"Go ahead"*, or asks to build it during explore or propose, you MUST NOT begin modifying application code. Stop and prompt for the next lifecycle phase (`openspec-propose` after explore, `openspec-apply-change` after propose).
+   - `opsx-propose` creates specification artifacts under `openspec/changes/`, but is read-only with respect to the application codebase.
+   - Even if the user says *"Agreed"*, *"Sounds good"*, *"Proceed"*, *"Go ahead"*, or asks to build it during explore or propose, you MUST NOT begin modifying application code. Stop and prompt for the next lifecycle phase (`opsx-propose` after explore, `openspec-apply-change` after propose).
    - Application code may ONLY be written during `openspec-apply-change`.
 4. **Bootstrap (idempotent, never overwrites existing files):**
    ```bash
