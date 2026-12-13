@@ -99,7 +99,7 @@ If conflicts were detected, list the resolution plan (for example: `ui-component
 
 For each confirmed change, in the resolved order:
 1. **Sync delta specs.**
-   - Apply the resolved deltas (`ADDED`, `MODIFIED`, `REMOVED`, `RENAMED`) into `openspec/specs/<capability>/spec.md`, using the `openspec-sync-specs` skill if installed. Requirement headers, scenarios and descriptions must match the implemented code.
+   - Apply the resolved deltas (`ADDED`, `MODIFIED`, `REMOVED`, `RENAMED`) into `openspec/specs/<capability>/spec.md`, using the `openspec-sync-specs` skill. Requirement headers, scenarios and descriptions must match the implemented code.
    - For non-conflicting changes with standard structure, the native command may be used instead: `openspec archive -y "<name>"`.
    - Afterwards run `openspec validate --specs` and confirm no delta-style headers remain in any main spec.
 2. **Move the change to the archive.**

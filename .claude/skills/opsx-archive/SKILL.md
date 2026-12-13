@@ -47,7 +47,7 @@ Finalizes a completed change across the pillars: **OpenSpec** (specs and archive
      ```bash
      openspec archive -y "<name>"
      ```
-   - Or, when an intelligent partial merge is needed (`ADDED`, `MODIFIED`, `REMOVED`, `RENAMED` requirements under `openspec/changes/<name>/specs/*/spec.md`), merge the deltas into `openspec/specs/<capability>/spec.md` first (using the `openspec-sync-specs` skill if installed), then move `openspec/changes/<name>` to the archive directory. If `<name>` already begins with `YYYY-MM-DD-`, keep it; otherwise use `openspec/changes/archive/$(date +%Y-%m-%d)-<name>`. Stop if the archive target already exists.
+   - Or, when an intelligent partial merge is needed (`ADDED`, `MODIFIED`, `REMOVED`, `RENAMED` requirements under `openspec/changes/<name>/specs/*/spec.md`), merge the deltas into `openspec/specs/<capability>/spec.md` first (using the `openspec-sync-specs` skill), then move `openspec/changes/<name>` to the archive directory. If `<name>` already begins with `YYYY-MM-DD-`, keep it; otherwise use `openspec/changes/archive/$(date +%Y-%m-%d)-<name>`. Stop if the archive target already exists.
 3. **Check the result:** run `openspec validate --specs` and confirm no delta-style headers (`## ADDED Requirements` etc.) remain in any main spec.
 
 ---

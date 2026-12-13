@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "openspec-sync-specs": {
+      "commit": "288182470c89874d098609396b98ce129ff4d4ab",
+      "computedHash": "fb4ecdf6d966a2f14593a6a911323329d31c9e5b684e78bbde7527d355c3a03c",
+      "skillPath": "skills/openspec-sync-specs/SKILL.md",
+      "source": "Fission-AI/OpenSpec",
+      "sourceType": "github"
+    },
+    "ponytail": {
+      "commit": "5cc61361772831d090f2f4c37129580d3be692ff",
+      "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
+      "skillPath": "skills/ponytail/SKILL.md",
+      "source": "DietrichGebert/ponytail",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
