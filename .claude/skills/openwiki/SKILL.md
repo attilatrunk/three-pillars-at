@@ -17,7 +17,7 @@ version: "1.0.0"
 ---
 # OpenWiki — General Project Encyclopedia & Institutional Memory SSOT (`openwiki`)
 
-> **Six-Pillar Agentic Engineering Suite**  
+> **Three-Pillar Agentic Engineering Suite** (derived from the Six-Pillar suite)  
 > Extended by [@akatzmann](https://github.com/akatzmann) | Licensed under [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)  
 > *Conceptual inspiration from OpenWiki (MIT).*
 
@@ -110,7 +110,7 @@ Whenever authoring or updating `openwiki/` pages, enforce **lossless structural 
 ### Claims Engine & Deterministic Lifecycle (`openwiki/.claims/`, `.page-manifest.json`, `.last-update.json`)
 - OpenWiki (`v0.7.x`) tracks grounded propositions in `openwiki/.claims/*.json` and stamps `verified:`, `sources:`, and `generated:` into concept page frontmatter during its repository lifecycle (`beginRepositoryRun` -> `submitRepositoryPlan` -> `nextRepositoryPage` -> `submitRepositoryPage` -> `finishRepositoryRun`, exposed as `openwiki_*` lifecycle tools or `openwiki --init` / `openwiki --update`).
 - When updating pages in `openwiki/`, ensure `openwiki/.claims/`, `openwiki/.page-manifest.json`, and `openwiki/.last-update.json` remain synchronized and `"status": "complete"` when present.
-- **`AGENTS.md` Code-Mode Snippet Guard:** `openwiki --init` / `openwiki --update` (`ensureCodeModeRepoSetup`) automatically appends a generic `<!-- OPENWIKI:START --> ... <!-- OPENWIKI:END -->` block to `AGENTS.md` (and creates `.github/workflows/openwiki-update.yml` on `init`). Because `AGENTS.md` already defines the authoritative Six-Pillar **OpenWiki First & Last** constitution, strip or `git checkout -- AGENTS.md` the generic `<!-- OPENWIKI:START -->` block after CLI runs so `AGENTS.md` remains clean and unambiguous.
+- **`AGENTS.md` Code-Mode Snippet Guard:** `openwiki --init` / `openwiki --update` (`ensureCodeModeRepoSetup`) automatically appends a generic `<!-- OPENWIKI:START --> ... <!-- OPENWIKI:END -->` block to `AGENTS.md` (and creates `.github/workflows/openwiki-update.yml` on `init`). Because `AGENTS.md` already defines the authoritative Three-Pillar **OpenWiki First & Last** constitution, strip or `git checkout -- AGENTS.md` the generic `<!-- OPENWIKI:START -->` block after CLI runs so `AGENTS.md` remains clean and unambiguous.
 - **Standard CLI Commands:**
   ```bash
   openwiki --init
@@ -159,7 +159,7 @@ Use a two-phase **non-destructive radar orientation followed by lossless full-pa
 2. **System-2 Lossless Full-Page Reading:**
    - Once the System-1 radar identifies relevant pages, **read the target Markdown pages in full** (never rely solely on BM25 snippets or frontmatter summaries for design, debugging, or research synthesis).
    - Follow 1-hop relative links (`[Link](../path/page.md)`) and `wiki_scout.py neighbors` backlinks across section boundaries; if `wiki_scout.py` flags a page as `[STALE]` (e.g. a cited `sources:` file changed after `verified.at` or `stale_after` expired), verify the underlying repository source files directly.
-3. **Context Grounding:** Cite the retrieved knowledge, ADRs, or caveats in design discussions or execution packets. Never modify files during Mode A.
+3. **Context Grounding:** Cite the retrieved knowledge, ADRs, or caveats in design discussions. Never modify files during Mode A.
 
 ### Mode B: Write / Update Protocol (`/openwiki:update`, `/openwiki-update`, or Lifecycle Handoff)
 Use whenever syncing new project knowledge, updating system architecture, or responding to lifecycle handoffs from `openspec-archive-change`:
@@ -197,9 +197,9 @@ Use whenever syncing new project knowledge, updating system architecture, or res
 ### During `openspec-explore` & `openspec-propose` (Read Mode A)
 1. Orient with `python3 .claude/skills/openwiki/scripts/wiki_scout.py search "<topic>"`, `openwiki/quickstart.md`, and `openwiki/index.md`, then read relevant domain, concept, research, architecture, `adr/`, and `caveats/` pages in full **before** scanning raw files from scratch.
 2. Check whether any existing domain knowledge, ADR, or documented caveat informs or constrains the proposed change.
-3. Reference applicable OpenWiki pages directly inside `openspec/changes/<name>/design.md` so downstream subagents receive them.
+3. Reference applicable OpenWiki pages directly inside `openspec/changes/<name>/design.md` so later steps (apply, archive) see them.
 
-### During `openspec-apply-change` (verification) (Integrity Audit)
+### During `opsx-verify` (Integrity Audit)
 1. Audit `openwiki/` against primary repository sources (assisted by `rg -n "openwiki_generated" openwiki/` and `python3 .claude/skills/openwiki/scripts/wiki_scout.py overview --root openwiki`) to verify zero speaker/author attribution inversions, zero omitted domain topics, zero broken internal links, and zero `openwiki_generated: true` fallback frontmatter flags.
 
 ### During `openspec-archive-change` (Lifecycle Handoff to Update Mode B)
