@@ -7,7 +7,7 @@ description: >-
   domains (domain knowledge, research, concepts, entities, events, ideas/theses, workflows,
   system architecture, decisions, caveats, and runbooks). Use whenever reading, querying, or
   running an update/sync on openwiki/ documentation (including /openwiki, /openwiki:update,
-  /openwiki-update, or lifecycle handoffs from opsx-archive).
+  /openwiki-update, or lifecycle handoffs from opsx-archive and opsx-bulk-archive).
 license: Apache-2.0
 compatibility: Works with openwiki CLI, .claude/skills/openwiki/scripts/wiki_scout.py, ripgrep (rg), OKF v0.2 markdown files, and OpenWiki Claims sidecars in openwiki/.
 author: akatzmann (https://github.com/akatzmann)
@@ -162,10 +162,10 @@ Use a two-phase **non-destructive radar orientation followed by lossless full-pa
 3. **Context Grounding:** Cite the retrieved knowledge, ADRs, or caveats in design discussions. Never modify files during Mode A.
 
 ### Mode B: Write / Update Protocol (`/openwiki:update`, `/openwiki-update`, or Lifecycle Handoff)
-Use whenever syncing new project knowledge, updating system architecture, or responding to lifecycle handoffs from `opsx-archive`:
+Use whenever syncing new project knowledge, updating system architecture, or responding to lifecycle handoffs from `opsx-archive` / `opsx-bulk-archive`:
 1. **Step 1: Source Discovery & Scope Audit**
    - For ad-hoc `/openwiki:update`: Inspect modified repository files, notes, datasets, git logs (`git status`, `git log -n 5 --stat`), and `python3 .claude/skills/openwiki/scripts/wiki_scout.py overview --root openwiki --stale-only` to catch pages whose `sources:` drifted.
-   - For lifecycle handoff (`opsx-archive`): Receive the completed change context, delta specs, design rationale, and any discovered ADRs/caveats from the archiving skill.
+   - For lifecycle handoff (`opsx-archive` / `opsx-bulk-archive`): Receive the completed change context, delta specs, design rationale, and any discovered ADRs/caveats from the archiving skill.
 2. **Step 2: Multi-Archetype Content & Provenance Synthesis**
    - Apply the rigorous **Multi-Archetype Quality Contract** (Section 1) and **Archetype-Specific OKF v0.2 §5 Provenance Schema** (Section 2):
      - *Caveats (`caveats/`, Archetype A1):* Include `status`, `verified: {by, at}`, `stale_after`, `sources`, and `applies_to` (no `epistemic:`).
@@ -202,6 +202,6 @@ Use whenever syncing new project knowledge, updating system architecture, or res
 ### During `opsx-verify` (Integrity Audit)
 1. Audit `openwiki/` against primary repository sources (assisted by `rg -n "openwiki_generated" openwiki/` and `python3 .claude/skills/openwiki/scripts/wiki_scout.py overview --root openwiki`) to verify zero speaker/author attribution inversions, zero omitted domain topics, zero broken internal links, and zero `openwiki_generated: true` fallback frontmatter flags.
 
-### During `opsx-archive` (Lifecycle Handoff to Update Mode B)
+### During `opsx-archive` / `opsx-bulk-archive` (Lifecycle Handoff to Update Mode B)
 1. The archiving skill invokes the `openwiki` skill in **Mode B (Update Protocol)**, handing over the completed change context, design decisions, and newly discovered ADRs/caveats.
 2. `openwiki` performs the synchronized update across project knowledge, system models, `quickstart.md`, and directory indices.
